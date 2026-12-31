@@ -33,12 +33,13 @@ try {
         Invoke-WebRequest -UseBasicParsing "$url.sha256" -OutFile "$ZipPath.sha256"
     }
     $expected = ((Get-Content "$ZipPath.sha256" -TotalCount 1).Trim() -split '\s+')[0]
-    # Get-FileHash is missing in Windows PowerShell when a PowerShell 7 session started it through another program.
+    # The cmdlets for hashes and archives fail in Windows PowerShell when a PowerShell 7 session started it through another program.
     $actual = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $ZipPath).ProviderPath))).Replace('-', '')
     if ($actual -ne $expected) { throw "The SHA-256 of $ZipPath is $actual, expected $expected. Nothing was installed." }
 
     $unpacked = Join-Path $work 'files'
-    Expand-Archive $ZipPath $unpacked
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath $ZipPath).ProviderPath, $unpacked)
     New-Item -ItemType Directory -Force $Dest | Out-Null
     try {
         Copy-Item (Join-Path $unpacked '*') $Dest -Recurse -Force
