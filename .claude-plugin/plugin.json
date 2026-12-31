@@ -1,0 +1,10 @@
+{
+  "name": "color-lens",
+  "version": "0.1.0",
+  "description": "Shows images, windows and the screen as people with color vision deficiency see them, and corrects colors so that they are easier to tell apart. Windows only.",
+  "author": { "name": "GorosukeSan" },
+  "homepage": "https://github.com/GorosukeSan/color-lens",
+  "repository": "https://github.com/GorosukeSan/color-lens",
+  "license": "MIT",
+  "keywords": ["accessibility", "color-blindness", "color-vision-deficiency", "windows"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "color-lens",
+  "description": "Color vision deficiency checks for images and windows.",
+  "owner": { "name": "GorosukeSan" },
+  "plugins": [
+    {
+      "name": "color-lens",
+      "source": "./",
+      "description": "Simulates and corrects color vision deficiency for images, windows and the screen on Windows."
+    }
+  ]
+}
